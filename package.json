@@ -1,0 +1,19 @@
+{
+  "name": "quizlet-clone",
+  "version": "1.0.0",
+  "description": "An AI-powered study app that generates quiz questions with adjustable difficulty levels",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "quiz",
+    "education",
+    "ai",
+    "study",
+    "flashcards"
+  ],
+  "author": "",
+  "license": "MIT"
+}

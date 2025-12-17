@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Study App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 AI Quiz Study App</h1>
+            <div class="grade-display">
+                <span class="grade-label">Rolling Grade:</span>
+                <span class="grade-value" id="gradeDisplay">--%</span>
+                <span class="stats" id="statsDisplay">(0/0)</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Content Input Section -->
+            <section id="inputSection" class="section active">
+                <h2>Add Study Content</h2>
+                <div class="input-group">
+                    <label for="contentInput">Enter your study material:</label>
+                    <textarea id="contentInput" placeholder="Paste your notes, definitions, concepts, or any study material here..."></textarea>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="setting">
+                        <label for="gradeLevel">Grade Level:</label>
+                        <select id="gradeLevel">
+                            <option value="elementary">Elementary (K-5)</option>
+                            <option value="middle">Middle School (6-8)</option>
+                            <option value="high" selected>High School (9-12)</option>
+                            <option value="college">College</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting">
+                        <label for="courseLevel">Course Level:</label>
+                        <select id="courseLevel">
+                            <option value="standard" selected>Standard</option>
+                            <option value="honors">Honors</option>
+                            <option value="ap">AP (Advanced Placement)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting">
+                        <label for="numQuestions">Questions to Generate:</label>
+                        <input type="number" id="numQuestions" value="5" min="1" max="20">
+                    </div>
+                </div>
+
+                <div class="api-settings">
+                    <label for="apiKey">OpenAI API Key (optional - stored locally):</label>
+                    <input type="password" id="apiKey" placeholder="sk-...">
+                    <small>Your API key is stored in browser localStorage and never sent anywhere except OpenAI</small>
+                </div>
+
+                <button id="generateBtn" class="btn btn-primary">Generate Quiz</button>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quizSection" class="section">
+                <div class="quiz-header">
+                    <h2>Quiz Time!</h2>
+                    <button id="backToInputBtn" class="btn btn-secondary">Add More Content</button>
+                </div>
+                
+                <div id="quizContainer">
+                    <div class="question-card">
+                        <div class="question-number" id="questionNumber">Question 1 of 5</div>
+                        <div class="question-text" id="questionText"></div>
+                        <div class="answer-options" id="answerOptions"></div>
+                        <div class="feedback" id="feedback"></div>
+                        <button id="submitAnswer" class="btn btn-primary">Submit Answer</button>
+                        <button id="nextQuestion" class="btn btn-primary" style="display: none;">Next Question</button>
+                    </div>
+                </div>
+
+                <div class="quiz-actions">
+                    <button id="generateMoreBtn" class="btn btn-accent">Generate More Questions</button>
+                </div>
+            </section>
+
+            <!-- Loading Overlay -->
+            <div id="loadingOverlay" class="loading-overlay">
+                <div class="spinner"></div>
+                <p>Generating questions with AI...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>AI-powered study tool | Questions generated based on your content</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
