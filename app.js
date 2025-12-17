@@ -6,7 +6,7 @@ const AppState = {
     selectedAnswer: null,
     totalAnswered: 0,
     correctAnswers: 0,
-    gradeLevel: 'high',
+    gradeLevel: '9',
     courseLevel: 'standard',
     apiKey: ''
 };
@@ -77,9 +77,19 @@ const QuestionGenerator = {
         
         try {
             const difficultyMap = {
-                'elementary': 'elementary school level (grades K-5)',
-                'middle': 'middle school level (grades 6-8)',
-                'high': 'high school level (grades 9-12)',
+                'kindergarten': 'kindergarten level',
+                '1': '1st grade level',
+                '2': '2nd grade level',
+                '3': '3rd grade level',
+                '4': '4th grade level',
+                '5': '5th grade level',
+                '6': '6th grade level',
+                '7': '7th grade level',
+                '8': '8th grade level',
+                '9': '9th grade level',
+                '10': '10th grade level',
+                '11': '11th grade level',
+                '12': '12th grade level',
                 'college': 'college level'
             };
             
@@ -94,18 +104,24 @@ const QuestionGenerator = {
 Study Content:
 ${content}
 
-Requirements:
-1. Create ${numQuestions} questions that test understanding of the content
-2. Each question should have 4 answer options (A, B, C, D)
-3. Only one answer should be correct
-4. Adjust the complexity and terminology to match ${difficultyMap[gradeLevel]} and ${courseLevelMap[courseLevel]} level
-5. Format your response as a JSON array of objects with this structure:
+CRITICAL REQUIREMENTS:
+1. Create ${numQuestions} questions that test understanding of the content above
+2. ALL questions and answers MUST be based ONLY on facts from the study content provided
+3. The correct answer MUST be verifiable from the study content - DO NOT create questions where the answer is ambiguous or requires outside knowledge
+4. Each question should have 4 answer options
+5. Only ONE answer should be definitively correct based on the study content
+6. The three incorrect options should be plausible but clearly wrong based on the content
+7. Double-check that the "correctAnswer" index (0-3) actually points to the correct option in the "options" array
+8. Adjust the complexity and terminology to match ${difficultyMap[gradeLevel]} and ${courseLevelMap[courseLevel]} level
+9. In the explanation, cite specific information from the study content that proves the answer is correct
+
+Format your response as a JSON array of objects with this structure:
 [
   {
     "question": "Question text here?",
     "options": ["Option A", "Option B", "Option C", "Option D"],
     "correctAnswer": 0,
-    "explanation": "Brief explanation of why this is correct"
+    "explanation": "Explanation citing the study content"
   }
 ]
 
@@ -122,14 +138,14 @@ Return ONLY the JSON array, no additional text.`;
                     messages: [
                         {
                             role: 'system',
-                            content: 'You are an educational assistant that creates quiz questions. Always respond with valid JSON only.'
+                            content: 'You are an educational assistant that creates accurate quiz questions. You must base all questions and answers strictly on the provided study content. Always respond with valid JSON only. Verify that the correctAnswer index matches the actual correct option.'
                         },
                         {
                             role: 'user',
                             content: prompt
                         }
                     ],
-                    temperature: 0.7,
+                    temperature: 0.3,
                     max_tokens: 2000
                 })
             });
